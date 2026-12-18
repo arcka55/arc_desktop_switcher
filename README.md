@@ -2,17 +2,17 @@
 
 **Portable Virtual Desktop Manager for Windows**
 
-![Version](https://img.shields.io/badge/Version-v1.2.2-2563EB)
+![Version](https://img.shields.io/badge/Version-v1.2.3-2563EB)
 ![Status](https://img.shields.io/badge/Status-Stable%20on%20tested%20PC-16A34A)
 ![AutoHotkey](https://img.shields.io/badge/AutoHotkey-v2%20x64-147D67)
-![Testing](https://img.shields.io/badge/User%20Testing-40%2F40%20PASS-16A34A)
+![Testing](https://img.shields.io/badge/User%20Testing-PASS%20on%20tested%20PC-16A34A)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20x64-0078D4)
 
 Arcka55 DesktopSwitcher adalah utility portable berbasis **AutoHotkey v2** dan **VirtualDesktopAccessor** untuk berpindah langsung antar-Virtual Desktop Windows melalui keyboard, memindahkan jendela aplikasi, mengelola desktop, serta menampilkan indikator desktop yang dapat dikustomisasi.
 
-Versi terbaru mendukung **dual monitor**, nama desktop Unicode, ikon PNG berwarna, animasi yang tidak mengambil fokus, dan fitur *Return to Original Desktop*. Utility dirancang untuk penggunaan sehari-hari tanpa harus membuka Task View setiap kali berpindah desktop.
+Versi terbaru memperkenalkan **Focus Navigation**, yaitu perpindahan langsung melalui DLL dengan pengelolaan fokus sebelum dan sesudah berpindah desktop. Pendekatan ini memperbaiki masalah kedipan taskbar berlebihan yang ditemukan pada versi sebelumnya, tanpa mematikan notifikasi aplikasi. Fitur dual monitor, nama desktop Unicode, ikon PNG berwarna, indikator tanpa pengambilalihan fokus, dan *Return to Original Desktop* tetap dipertahankan.
 
-> **Stable baseline: v1.2.2 — Color Icon Patch.** Seluruh 40 skenario pengujian telah dinyatakan berhasil oleh pengguna pada konfigurasi Windows 10 Pro 1909 x64 dengan dua monitor dan sembilan virtual desktop, tanggal 18 Desember 2026. Status ini berlaku pada konfigurasi yang diuji, bukan jaminan kompatibilitas seluruh Windows Build.
+> **Latest stable: v1.2.3 — Focus Navigation Edition (19 Desember 2026).** Pengguna melaporkan perpindahan langsung berjalan lancar, tanpa kedipan taskbar yang sebelumnya muncul, dan seluruh fitur yang digunakannya berfungsi dengan baik. Status stable berlaku untuk PC pengguna: Windows 10 Pro 1909 x64, dua monitor, sembilan virtual desktop. Ini bukan jaminan bebas kedipan notifikasi asli atau kompatibilitas semua Windows Build. UAT numerik 40/40 adalah catatan v1.2.2, bukan hitungan baru v1.2.3.
 
 ## Daftar isi
 
@@ -38,7 +38,9 @@ Versi terbaru mendukung **dual monitor**, nama desktop Unicode, ikon PNG berwarn
 
 ### Virtual Desktop Management
 
-- Berpindah langsung ke Desktop 1–9 melalui `Alt + angka`.
+- Berpindah langsung ke Desktop 1–9 melalui `Alt + angka`, dimulai ketika tombol angka ditekan tanpa menunggu Alt dilepas.
+- Focus Navigation: mengalihkan fokus ke taskbar sebelum satu pemanggilan DLL langsung dan mengembalikan fokus ke jendela terdepan yang layak pada desktop tujuan.
+- Tidak ada simulasi panah berulang, kalibrasi manual, atau pembersihan kedipan taskbar secara paksa.
 - Navigasi menuju desktop sebelumnya atau berikutnya.
 - Memindahkan jendela aktif ke desktop lain, dengan atau tanpa mengikuti perpindahannya.
 - Mengembalikan jendela aplikasi ke desktop asal yang tercatat.
@@ -74,20 +76,21 @@ Versi terbaru mendukung **dual monitor**, nama desktop Unicode, ikon PNG berwarn
 
 ## 2. Riwayat versi
 
-Versi berikut merupakan tahapan pengembangan yang terdokumentasi. Nama tag dan lokasi arsip pada repository dapat mengikuti struktur masing-masing Stable Release.
-
-| Versi | Nama/Fokus pengembangan | Perubahan utama |
+| Versi | Nama/Fokus | Perubahan utama |
 |---|---|---|
-| v1.0 | Basic Desktop Switcher | Berpindah langsung ke Desktop 1–9 menggunakan Alt + angka. |
-| v1.1 | Desktop & Window Management | Pemindahan jendela, pemindahan sekaligus mengikuti, navigasi relatif, pin, manajemen desktop dan indikator. Baseline lama yang telah diuji pengguna. |
-| v1.2 | Smart Desktop Manager | Riwayat desktop asal per jendela, Return to Original Desktop, serta konfigurasi nama desktop. |
-| v1.2.1 | Dual Monitor Update | Perpindahan monitor fisik, pindah dan maksimalkan, serta tiga pilihan monitor indikator. |
-| **v1.2.2** | **Unicode & UI Enhancement** | Pembacaan nama Unicode yang diperbaiki, penghapusan batas 26 karakter, indikator lebih lebar, dan font adaptif. |
-| **v1.2.2 — Color Icon Patch** | **Stable baseline** | Ikon PNG berwarna, posisi ikon dan teks terpusat, fallback Unicode, dan koleksi ikon custom. Pengujian pengguna: 40/40 berhasil. |
+| v1.0 | Basic Desktop Switcher | Alt + angka untuk berpindah langsung ke Desktop 1–9. |
+| v1.1 | Desktop & Window Management | Move window, move & follow, navigasi relatif, pin, manajemen desktop dan indikator. |
+| v1.2 | Smart Desktop Manager | Riwayat desktop asal per jendela, Return to Original Desktop, nama desktop. |
+| v1.2.1 | Dual Monitor Update | Pindah monitor fisik, pindah & maksimalkan, tiga mode lokasi indikator. |
+| v1.2.2 | Unicode & UI Enhancement | Dukungan Unicode, label panjang, font adaptif dan ikon PNG berwarna (Color Icon Patch). |
+| v1.2.3 Experimental | Native Navigation & Flash Cleanup | Percobaan mode Native/Direct dan pembersihan kedipan terbatas; pendekatan cleanup tidak digunakan pada rilis final. |
+| v1.2.3 RC1 | Native SendEvent | Perpindahan melalui langkah Win + Ctrl + panah dengan jeda 300 ms. |
+| v1.2.3 RC2 | Navigation Speed Optimization | Interval dapat diturunkan dari 300 ms hingga 100 ms. |
+| v1.2.3 RC3 | Native Burst | Interval 0 ms untuk langkah beruntun; tetap bukan perpindahan langsung. |
+| v1.2.3 RC4 | Instant Keydown | Percobaan langsung saat angka ditekan dengan Alt masih ditahan; kedipan kembali muncul. |
+| **v1.2.3** | **Focus Navigation — Stable pada PC yang diuji** | Kembali ke satu panggilan DLL langsung dengan handoff fokus taskbar dan pemulihan fokus jendela tujuan. Pengguna mengonfirmasi navigasi lancar tanpa kedipan yang sebelumnya mengganggu. |
 
-**Catatan:** Color Icon Patch merupakan pembaruan visual minor yang tetap menggunakan versi `v1.2.2` dan nama file `DesktopSwitcher_v1.2.2.ahk`. Tidak perlu mengubah shortcut yang sudah mengarah ke versi tersebut.
-
-Untuk penggunaan harian pada konfigurasi yang telah diuji, gunakan paket **v1.2.2 dengan Color Icon Patch dan custom icon set terbaru**. Versi lama disimpan sebagai cadangan dan tidak boleh dijalankan bersamaan.
+RC1–RC4 merupakan versi eksperimental historis, bukan dependensi versi stable. v1.2.3 final menggunakan kode fitur v1.2.2 Color Icon Patch sebagai dasar, bukan mesin SendEvent RC3/RC4. Pengembangan setelah versi ini sebaiknya dilakukan pada cabang atau salinan terpisah.
 
 ## 3. Kompatibilitas dan lingkungan pengujian
 
@@ -97,26 +100,27 @@ Untuk penggunaan harian pada konfigurasi yang telah diuji, gunakan paket **v1.2.
 | OS Build | 18363.1679 |
 | Arsitektur | 64-bit (x64) |
 | AutoHotkey | v2.0.34 Portable, 64-bit |
-| VirtualDesktopAccessor | Rilis Windows 10 `2019-windows10` |
+| VirtualDesktopAccessor | DLL Windows 10 x64 dari paket referensi yang ditemukan pengguna (lihat bagian 5) |
 | Display | Dua monitor fisik, mode Extend |
 | Virtual Desktop | Sembilan desktop utama |
-| Metode perpindahan desktop | Pemanggilan fungsi DLL melalui `DllCall()` |
+| Metode navigasi | Focus handoff + direct DLL switch melalui DllCall() |
 | Metode perpindahan monitor | Shortcut asli Windows Win + Shift + panah |
-| Versi yang lulus uji pengguna | v1.2.2 — Color Icon Patch |
-| Hasil pengujian | 40/40 (100%) berdasarkan laporan pengguna |
-| Tanggal pengujian | 18 Desember 2026 |
+| Stable terbaru pada PC yang diuji | v1.2.3 — Focus Navigation |
+| Pengujian terakhir | 19 Desember 2026; pengguna melaporkan lancar, tanpa kedipan berlebihan, dan seluruh fitur yang digunakannya berjalan baik |
 
-**Penting:** VirtualDesktopAccessor menggunakan antarmuka internal Windows sehingga kompatibilitas dapat berubah antar-versi dan OS Build. Windows 11 dan OS Build lain belum tervalidasi dengan paket ini. Gunakan [rilis resmi VirtualDesktopAccessor](https://github.com/Ciantic/VirtualDesktopAccessor/releases) yang cocok dengan OS Build tujuan dan uji terlebih dahulu.
+**Penting:** VirtualDesktopAccessor menggunakan antarmuka internal Windows sehingga kompatibilitas dapat berubah antar-versi dan OS Build. Windows 11 dan OS Build lain belum tervalidasi dengan paket ini. Gunakan [rilis resmi VirtualDesktopAccessor](https://github.com/Ciantic/VirtualDesktopAccessor/releases) yang cocok dengan OS Build tujuan dan uji secara terpisah.
+
+Proyek sumber solusi fokus menggunakan AutoHotkey v1.1. Implementasi Arcka55 ini sudah diadaptasi ke AutoHotkey v2; tidak perlu memasang atau menjalankan v1.1 bersama-sama.
 
 ## 4. Struktur folder
 
-Berikut contoh struktur **folder runtime** saat menggunakan v1.2.2. Struktur repository atau arsip Stable Release dapat berbeda.
+Contoh folder runtime minimal yang direkomendasikan untuk v1.2.3:
 
 ```text
 C:\Tools\DesktopSwitcher\
 ├── AutoHotkey64.exe
+├── DesktopSwitcher_v1.2.3.ahk
 ├── VirtualDesktopAccessor.dll
-├── DesktopSwitcher_v1.2.2.ahk
 ├── DesktopNames.ini
 ├── MonitorSettings.ini
 ├── DesktopIcons/
@@ -129,51 +133,63 @@ C:\Tools\DesktopSwitcher\
 │   ├── 07.png
 │   ├── 08.png
 │   └── 09.png
-├── README.md
-└── license.txt
+├── license.txt
+├── LICENSE_FocusNavigation.txt
+└── README.md
 ```
 
-Folder program yang sudah digunakan, misalnya `C:\Tools\DesktopSwitcher v1.2.1\`, boleh tetap dipakai meskipun script telah diperbarui ke v1.2.2. Tidak perlu mengganti nama folder.
+Dokumentasi di folder runtime boleh bernama `README_v1.2.3.md`; gunakan `README.md` untuk root repository. Lokasi folder bebas, tetapi target shortcut harus mengikuti lokasi aktual.
 
 | File/folder | Kegunaan | Kebutuhan |
 |---|---|---|
 | `AutoHotkey64.exe` | Interpreter AutoHotkey v2 Portable x64 | Wajib |
+| `DesktopSwitcher_v1.2.3.ahk` | Script utama | Wajib |
 | `VirtualDesktopAccessor.dll` | Akses Windows Virtual Desktop | Wajib |
-| `DesktopSwitcher_v1.2.2.ahk` | Script utama versi terbaru | Wajib |
-| `DesktopNames.ini` | Nama desktop dan awalan emoji | Untuk nama dan ikon custom |
-| `MonitorSettings.ini` | Mode lokasi indikator | Opsional; default Active |
-| `DesktopIcons/` | Sembilan gambar PNG | Untuk ikon berwarna |
+| `DesktopNames.ini` | Nama desktop dan awalan emoji | Untuk nama/ikon custom |
+| `MonitorSettings.ini` | Mode monitor indikator | Opsional; default Active |
+| `DesktopIcons/` | Sembilan ikon PNG | Untuk ikon berwarna |
+| `license.txt` | Lisensi bawaan AutoHotkey | Simpan sesuai ketentuan lisensi |
+| `LICENSE_FocusNavigation.txt` | Lisensi MIT dan kredit strategi fokus | Simpan sesuai ketentuan lisensi |
 | `README.md` | Dokumentasi utama | Disarankan |
-| Lisensi komponen | Pemberitahuan copyright dan lisensi asli | Simpan sesuai ketentuan lisensi |
-| `AutoHotkey32.exe`, `AutoHotkey.chm`, `AutoHotkey_2.0.34.zip`, `Install.cmd`, `WindowSpy.ahk`, `UX/` | Komponen tambahan AutoHotkey | Tidak diperlukan untuk menjalankan script secara langsung |
-| `DesktopSwitcher.ahk` atau `DesktopSwitcher_v1.1.ahk`, `DesktopSwitcher_v1.2.ahk`, `DesktopSwitcher_v1.2.1.ahk` | Script versi lama | Cadangan / arsip pengembangan |
 
-Tiga komponen utama (executable, DLL dan script) harus berada di folder yang sama. Jika INI atau PNG tidak tersedia, script dapat memakai pengaturan atau label fallback; fungsi tampilan custom akan terbatas.
+Executable, script dan DLL harus berada di folder yang sama. Apabila INI atau PNG tidak tersedia, script dapat memakai pengaturan atau label fallback.
+
+### Merapikan folder setelah upgrade
+
+- `AutoHotkey32.exe`, `AutoHotkey.chm`, `AutoHotkey_2.0.34.zip`, `Install.cmd`, `WindowSpy.ahk` dan `UX/` tidak diperlukan untuk menjalankan script ini secara langsung melalui executable portable. Simpan sebagai cadangan bila masih diperlukan.
+- `NavigationSettings.ini`, `SwitchSettings.ini`, `TaskbarCleanup.log` dan README RC/FlashCleanup tidak lagi dipakai oleh v1.2.3 final. Pindahkan ke arsip versi lama.
+- Jangan hapus script versi lama atau file uji pribadi tanpa cadangan. Hentikan seluruh instance versi lama sebelum menjalankan versi terbaru.
 
 ## 5. Persiapan dan dependensi
 
-Jika paket lama telah berfungsi dan ketiga komponen utama tersedia, cukup salin script v1.2.2 bersama konfigurasi dan aset ikon terbaru. Tidak perlu mengganti DLL atau menginstal ulang AutoHotkey.
+Jika paket v1.2.2/RC3 sudah berfungsi, buat salinan folder portable terlebih dahulu. Salin script v1.2.3, DLL yang telah diuji bersama strategi fokus baru, dan lisensi tambahan dari paket Focus Navigation. Konfigurasi nama, monitor, ikon, serta AutoHotkey64.exe v2 dapat dipertahankan.
 
 ### A. Cek versi Windows
 
-1. Tekan `Win + R`, ketik `winver`, lalu Enter.
+1. Tekan Win + R, ketik `winver`, lalu Enter.
 2. Periksa versi dan OS Build.
-3. Buka **Settings > System > About** untuk memastikan sistem operasi 64-bit.
-4. Jika menggunakan dua monitor, tekan `Win + P` lalu pilih **Extend**.
+3. Buka Settings > System > About untuk memastikan sistem operasi 64-bit.
+4. Jika menggunakan dua monitor, tekan Win + P lalu pilih Extend.
 
 ### B. AutoHotkey v2 Portable
 
 1. Unduh paket ZIP dari [AutoHotkey v2 — GitHub Releases](https://github.com/AutoHotkey/AutoHotkey/releases).
 2. Konfigurasi yang diuji menggunakan [AutoHotkey v2.0.34](https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.34).
-3. Ekstrak ke folder program dan pastikan `AutoHotkey64.exe` tersedia.
-4. Tidak perlu menjalankan `Install.cmd` maupun memasang AutoHotkey versi installer.
+3. Ekstrak dan pastikan `AutoHotkey64.exe` versi v2 tersedia.
+4. Tidak perlu menjalankan Install.cmd atau memasang AutoHotkey versi installer.
 
 ### C. VirtualDesktopAccessor
 
-1. Untuk Windows 10 yang telah diuji, gunakan [VirtualDesktopAccessor Windows 10 — 2019-windows10](https://github.com/Ciantic/VirtualDesktopAccessor/releases/tag/2019-windows10).
-2. Unduh `VirtualDesktopAccessor.dll` dari bagian Assets.
-3. Simpan DLL bersama executable dan script.
-4. Unduh executable serta DLL dari sumber resmi. Jangan menggunakan DLL khusus Windows 11 pada Windows 10 tanpa konfirmasi kompatibilitas.
+Paket Focus Navigation menggunakan salinan DLL 64-bit dari arsip referensi yang ditemukan pengguna, `arc_desktop_switcher.rar`. DLL tersebut telah dipakai dalam pengujian v1.2.3 final pada PC pengguna dan diperiksa secara statis menyediakan fungsi yang dibutuhkan.
+
+```text
+SHA-256 VirtualDesktopAccessor.dll
+145431bc2090281838de31824bc829dd35688b13488f4850f4bc5f25f5e599da
+```
+
+Hash digunakan untuk membandingkan identitas file, bukan sebagai verifikasi keamanan atau jaminan kompatibilitas. Paket v1.2.2 sebelumnya menggunakan rilis Windows 10 [2019-windows10](https://github.com/Ciantic/VirtualDesktopAccessor/releases/tag/2019-windows10); kesamaan biner kedua paket tidak diklaim.
+
+Apabila menyiapkan paket dari awal, gunakan distribusi resmi yang sesuai OS Build, pertahankan lisensinya, dan lakukan pengujian sebelum digunakan. Jangan menganggap DLL khusus Windows 11 kompatibel dengan Windows 10. Jangan jalankan executable atau DLL dari sumber yang tidak dipercaya.
 
 ## 6. Menjalankan DesktopSwitcher
 
@@ -183,10 +199,10 @@ Hentikan script versi lama terlebih dahulu melalui system tray > klik kanan ikon
 
 ```cmd
 cd /d "C:\Tools\DesktopSwitcher"
-AutoHotkey64.exe DesktopSwitcher_v1.2.2.ahk
+AutoHotkey64.exe DesktopSwitcher_v1.2.3.ahk
 ```
 
-Jika berhasil, ikon AutoHotkey (huruf **H**) muncul di system tray. Tooltip versi Color Icon Patch menampilkan `Arcka55 DesktopSwitcher v1.2.2 (Color Icon Patch)`.
+Jika berhasil, ikon AutoHotkey (huruf **H**) muncul di system tray. Tooltip menampilkan `Arcka55 DesktopSwitcher v1.2.3 | Focus Navigation`.
 
 ### B. Shortcut desktop — direkomendasikan
 
@@ -194,7 +210,7 @@ Jika berhasil, ikon AutoHotkey (huruf **H**) muncul di system tray. Tooltip vers
 2. Masukkan target berikut:
 
 ```text
-"C:\Tools\DesktopSwitcher\AutoHotkey64.exe" "C:\Tools\DesktopSwitcher\DesktopSwitcher_v1.2.2.ahk"
+"C:\Tools\DesktopSwitcher\AutoHotkey64.exe" "C:\Tools\DesktopSwitcher\DesktopSwitcher_v1.2.3.ahk"
 ```
 
 3. Klik Next, isi nama `Arcka55 - DesktopSwitcher`, lalu Finish.
@@ -204,10 +220,10 @@ Jika berhasil, ikon AutoHotkey (huruf **H**) muncul di system tray. Tooltip vers
 
 Sesuaikan kedua path dengan folder yang digunakan. Pertahankan tanda kutip, khususnya untuk folder yang mengandung spasi.
 
-Contoh pada folder lama yang tetap digunakan:
+Contoh pada folder khusus versi terbaru:
 
 ```text
-"C:\Tools\DesktopSwitcher v1.2.1\AutoHotkey64.exe" "C:\Tools\DesktopSwitcher v1.2.1\DesktopSwitcher_v1.2.2.ahk"
+"C:\Tools\DesktopSwitcher v1.2.3\AutoHotkey64.exe" "C:\Tools\DesktopSwitcher v1.2.3\DesktopSwitcher_v1.2.3.ahk"
 ```
 
 ### C. File BAT — opsional
@@ -216,7 +232,7 @@ Buat `StartDesktopSwitcher.bat` dalam folder program:
 
 ```bat
 @echo off
-start "" "%~dp0AutoHotkey64.exe" "%~dp0DesktopSwitcher_v1.2.2.ahk"
+start "" "%~dp0AutoHotkey64.exe" "%~dp0DesktopSwitcher_v1.2.3.ahk"
 exit /b
 ```
 
@@ -418,13 +434,13 @@ Contoh default:
 !3::SwitchDesktop(3)
 ```
 
-Jika terjadi benturan dengan aplikasi, pilih kombinasi yang tidak digunakan. **Jangan langsung mengganti ke Ctrl + Alt + angka**, karena kombinasi tersebut sudah digunakan oleh fitur pindah jendela sekaligus mengikuti pada v1.2.2.
+Jika terjadi benturan dengan aplikasi, pilih kombinasi yang tidak digunakan. **Jangan langsung mengganti ke Ctrl + Alt + angka**, karena kombinasi tersebut sudah digunakan oleh fitur pindah jendela sekaligus mengikuti pada v1.2.3.
 
 ## 12. Startup, pembaruan, dan rollback
 
 ### Menjalankan otomatis saat login
 
-1. Setelah pengujian berhasil, buat shortcut yang mengarah ke v1.2.2.
+1. Setelah pengujian berhasil, buat shortcut yang mengarah ke v1.2.3.
 2. Tekan `Win + R` dan ketik `shell:startup`.
 3. Salin shortcut `Arcka55 - DesktopSwitcher` ke folder Startup.
 4. Hapus shortcut DesktopSwitcher versi lama dari folder tersebut jika masih ada.
@@ -435,17 +451,17 @@ Tidak perlu menggunakan Task Scheduler atau konfigurasi registry manual. Sesuaik
 ### Update versi
 
 1. Hentikan instance DesktopSwitcher lama dari system tray melalui **Exit**.
-2. Backup script, file INI dan folder ikon yang sedang berfungsi.
-3. Salin script terbaru; salin konfigurasi atau ikon hanya jika ingin menggantinya.
-4. Jika nama script berubah, sesuaikan target pada shortcut desktop dan Startup.
-5. Jika hanya memasang Color Icon Patch v1.2.2 atau mengganti PNG, nama script tetap sama; shortcut tidak perlu diubah.
-6. Uji fungsi dengan aplikasi non-sensitif seperti Notepad sebelum kembali menggunakan aplikasi kerja.
+2. Cadangkan seluruh folder yang sedang berfungsi, termasuk DLL, script, executable, file INI, ikon, dan lisensi.
+3. Buat folder salinan untuk versi baru; ekstrak paket Focus Navigation. Pertahankan nama desktop dan ikon custom yang sudah dibuat.
+4. Sesuaikan target shortcut desktop dan Startup ke `DesktopSwitcher_v1.2.3.ahk` menggunakan AutoHotkey64.exe v2.
+5. Jika hanya mengganti nama desktop atau PNG, nama script tetap sama; shortcut tidak perlu diubah.
+6. Uji fungsi dengan aplikasi non-sensitif seperti Notepad sebelum kembali menggunakan aplikasi kerja. Pastikan tidak ada script v1.1 atau RC lain berjalan bersamaan.
 
 ### Menghentikan, rollback, atau menghapus
 
 - Klik kanan ikon H > **Suspend Hotkeys** untuk menonaktifkan shortcut sementara; pilih menu yang sama untuk mengaktifkannya kembali.
 - Klik **Exit** untuk menghentikan script, atau **Reload Script** setelah perubahan AHK.
-- Untuk rollback, hentikan versi terbaru, pulihkan script/INI/ikon yang dicadangkan, lalu jalankan versi lama dan sesuaikan shortcut Startup.
+- Untuk rollback, hentikan versi terbaru, jalankan script dari folder v1.2.2 atau RC3 yang dicadangkan utuh (termasuk DLL yang cocok), lalu sesuaikan shortcut Startup.
 - Untuk menonaktifkan Startup, hapus shortcut DesktopSwitcher dari `shell:startup` dan hentikan instance yang berjalan.
 - Setelah script dihentikan dan shortcut Startup dihapus, folder portable dapat dipindahkan atau dihapus.
 
@@ -458,11 +474,14 @@ Tidak perlu menggunakan Task Scheduler atau konfigurasi registry manual. Sesuaik
 | DLL tidak ditemukan | Pastikan nama `VirtualDesktopAccessor.dll` benar dan berada satu folder dengan AHK. |
 | DLL gagal dimuat | Periksa x64, OS Build, rilis DLL dan runtime yang kompatibel; gunakan [Visual C++ Redistributable resmi Microsoft](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). |
 | Fungsi DLL tidak ditemukan | Periksa dukungan fungsi sesuai versi DLL, terutama GetDesktopCount, GetCurrentDesktopNumber dan GoToDesktopNumber. |
-| Alt + angka tidak bereaksi | Periksa apakah script aktif, hotkey tidak di-suspend, desktop tersedia, dan tidak ada benturan shortcut. |
+| Alt + angka tidak bereaksi | Periksa apakah script aktif, hotkey tidak di-suspend, desktop tersedia, tidak ada benturan shortcut, dan fokus taskbar tidak ditolak Windows. |
+| Windows menolak fokus taskbar | Perpindahan sengaja dibatalkan agar script tidak memakai metode direct lama tanpa pengelolaan fokus. Tunggu Windows stabil, coba lagi, atau gunakan versi cadangan. |
+| Desktop berpindah tetapi jendela tujuan tidak fokus | Windows dapat menolak pengambilalihan fokus; klik jendela yang ingin digunakan. Script tidak memaksa aktivasi berulang. |
+| Kedipan taskbar muncul kembali | Bedakan notifikasi normal dengan kedipan massal saat berpindah. Catat aplikasi dan kondisi; jangan mematikan notifikasi penting, terutama SIMRS. |
 | Nama desktop tidak sesuai | Periksa urutan DesktopNames.ini, letak file dan encoding UTF-8 / UTF-16 LE BOM. |
-| Emoji terbaca sebagai karakter acak | Gunakan v1.2.2 dengan pembacaan Unicode; simpan INI kembali dalam encoding yang didukung. |
-| Emoji tidak berwarna | Pastikan script Color Icon Patch aktif, awalan emoji cocok, dan PNG yang tepat tersedia di DesktopIcons. |
-| Nama desktop terlalu panjang | Gunakan nama yang ringkas; v1.2.2 menyesuaikan ukuran font tetapi nama yang sangat panjang tetap dibatasi lebar/tinggi panel. |
+| Emoji terbaca sebagai karakter acak | Gunakan v1.2.3 dengan pembacaan Unicode; simpan INI kembali dalam encoding yang didukung. |
+| Emoji tidak berwarna | Pastikan v1.2.3 aktif, awalan emoji cocok, dan PNG yang tepat tersedia di DesktopIcons. |
+| Nama desktop terlalu panjang | Gunakan nama yang ringkas; v1.2.3 menyesuaikan ukuran font tetapi nama yang sangat panjang tetap dibatasi lebar/tinggi panel. |
 | Indikator pada monitor yang salah | Periksa mode Extend, nilai IndicatorMonitor, pengaturan display/DPI serta jendela aktif. |
 | Jendela tidak dapat pindah monitor | Uji Win + Shift + Left/Right secara manual; periksa fullscreen eksklusif, hak akses dan batasan aplikasi. |
 | Jendela tidak dapat dipindahkan ke desktop lain | Pastikan jendela bukan target yang di-pin dan desktop tujuan tersedia. |
@@ -474,101 +493,132 @@ Jika Windows Explorer atau aplikasi menjadi tidak stabil, hentikan script dan pe
 
 ## 14. Mekanisme kerja dan batasan
 
-```text
-Keyboard Shortcut
-        │
-AutoHotkey v2 Portable
-        │
-DesktopSwitcher_v1.2.2.ahk
-        ├── VirtualDesktopAccessor.dll
-        │       └── Windows Virtual Desktop
-        ├── Windows native shortcut
-        │       └── Physical Monitor Management
-        ├── DesktopNames.ini
-        ├── MonitorSettings.ini
-        └── DesktopIcons/*.png
-                └── Desktop Indicator
+### Focus Navigation Engine
+
+```mermaid
+flowchart TD
+    A["Alt + angka"] --> B["Validasi desktop & simpan monitor asal"]
+    B --> C["Alihkan fokus ke taskbar Windows"]
+    C --> D{"Fokus diterima?"}
+    D -->|Ya| E["GoToDesktopNumber: satu panggilan DLL"]
+    D -->|Tidak| F["Batalkan & tampilkan pesan"]
+    E --> G{"Desktop tujuan terkonfirmasi?"}
+    G -->|Ya| H["Pertahankan/aktifkan jendela tujuan yang layak"]
+    G -->|Tidak| I["Tampilkan pesan gagal"]
+    H --> J["Tampilkan indikator tanpa mengambil fokus"]
 ```
 
-Script mendeteksi kombinasi keyboard, membaca jumlah desktop menggunakan `GetDesktopCount` dan desktop aktif menggunakan `GetCurrentDesktopNumber`, lalu melakukan perpindahan melalui `GoToDesktopNumber`. DLL memakai indeks mulai dari nol; Desktop 7 berarti indeks 6. Pemindahan jendela menggunakan fungsi DLL yang didukung, dan lokasi desktop diperiksa setelah perpindahan.
+Script membaca jumlah dan posisi desktop menggunakan `GetDesktopCount` dan `GetCurrentDesktopNumber`. Pada perpindahan langsung, `FindWindowW` mencari taskbar utama (`Shell_TrayWnd`), kemudian `SetForegroundWindow` mengalihkan fokus. `GoToDesktopNumber` dipanggil satu kali; indeks DLL mulai dari nol (misalnya Desktop 7 = indeks 6). Setelah desktop tujuan terkonfirmasi, script memakai `IsWindowOnDesktopNumber` atau pembacaan posisi jendela untuk memilih aplikasi terdepan yang valid, terlihat, bukan minimized, pinned, shell atau overlay. Mode pindah & ikuti memprioritaskan handle jendela yang baru dipindahkan dan identitasnya.
 
-Untuk monitor fisik, script memanfaatkan shortcut asli Windows Win + Shift + panah dan memeriksa perubahan monitor. Indikator memakai GUI AutoHotkey yang ringan, bukan animasi seluruh layar.
+Implementasi ini mengikuti strategi fokus yang ditemukan pengguna pada proyek Windows Desktop Switcher, diadaptasi ke AutoHotkey v2. Dokumentasi Windows menjelaskan bahwa [SetForegroundWindow](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setforegroundwindow) dapat ditolak oleh sistem; penolakan pengambilalihan fokus dapat memicu kedipan taskbar. Pada konfigurasi yang diuji, strategi baru berhasil menurut laporan pengguna. Tidak ada klaim bahwa semua penyebab kedipan Windows telah dihilangkan.
 
-**Batasan dan keamanan informasi:**
+### Perbedaan mesin navigasi
 
-- Kompatibilitas fungsi DLL bergantung pada versi Windows dan OS Build.
-- Shortcut hanya menyediakan perpindahan langsung hingga desktop 9; desktop tambahan dapat dijangkau melalui navigasi relatif dan Task View.
-- Aplikasi fullscreen eksklusif, Remote Desktop, jendela dengan tingkat hak akses berbeda dan mixed DPI dapat memiliki perilaku khusus.
-- Pin berlaku pada jendela sehingga jendela dapat terlihat pada seluruh desktop. Hindari menyematkan jendela sensitif saat berbagi layar.
-- Script tidak dirancang untuk membaca isi chat, data pasien atau database SIMRS. Riwayat desktop asal berisi identitas teknis jendela dan nomor desktop sementara, bukan isi aplikasi.
-- Tidak ada pengujian otomatis CI yang diklaim pada versi ini; hasil uji Windows diperoleh dari pengguna.
+| Metode | Perpindahan | Pengelolaan fokus | Status |
+|---|---|---|---|
+| v1.2.2 | DLL langsung | Tidak ada handoff taskbar/target pada navigasi biasa | Baseline lama; kemudian ditemukan kedipan |
+| RC1–RC3 | Panah Windows secara berurutan (SendEvent) | Menunggu pelepasan modifier | Eksperimental, berjalan tetapi tidak benar-benar langsung |
+| RC4 | SendEvent saat keydown | Alt tidak harus dilepas | Eksperimental; kedipan kembali |
+| **v1.2.3** | **DLL langsung (satu panggilan)** | **Taskbar → desktop tujuan → fokus aplikasi** | **Stable pada PC yang diuji** |
+
+Tidak ada Taskbar Flash Cleanup, perubahan registry, kalibrasi F8, fallback otomatis ke DLL Direct lama tanpa focus handoff, atau delay antar-desktop. Perpindahan dimulai saat kombinasi Alt + angka ditekan; waktu aktual bergantung pada Windows. Jeda 45 ms setelah perpindahan digunakan sebelum indikator tampil.
+
+### Arsitektur lainnya
+
+Script memindahkan jendela menggunakan fungsi DLL yang didukung dan memeriksa hasilnya. Untuk monitor fisik, script memanfaatkan shortcut asli Windows Win + Shift + panah serta memeriksa perubahan monitor. Indikator menggunakan GUI ringan yang tidak mengambil fokus.
+
+### Batasan dan keamanan informasi
+
+- Jika Windows menolak handoff ke taskbar, script membatalkan navigasi. Fokus target bersifat best effort; tidak ada pemaksaan berulang.
+- Desktop kosong tetap valid. Jendela minimized tidak dibuka paksa sebagai target fokus; jendela pinned bukan target fokus spesifik suatu desktop.
+- Klik dan pastikan aplikasi yang dimaksud benar-benar mendapat fokus sebelum mengetik, khususnya saat menggunakan SIMRS.
+- Kedipan notifikasi aplikasi yang sah tetap diperbolehkan.
+- Kompatibilitas DLL bergantung pada OS Build. Aplikasi fullscreen eksklusif, Remote Desktop, jendela dengan hak akses berbeda, serta mixed DPI dapat memiliki perilaku khusus.
+- Shortcut langsung terbatas Desktop 1–9; desktop tambahan dapat dijangkau melalui navigasi relatif atau Task View.
+- Pin berlaku pada jendela, sehingga jendela dapat terlihat pada seluruh desktop. Hindari menyematkan jendela sensitif ketika berbagi layar.
+- Script tidak dirancang membaca isi chat, data pasien atau database SIMRS. Riwayat desktop asal hanya menyimpan identitas teknis jendela dan nomor desktop sementara.
+- Tidak ada benchmark kecepatan runtime, pengujian CI, atau sertifikasi lintas-OS yang diklaim.
 
 ## 15. Hasil pengujian
 
-**User Acceptance Testing (UAT)** — 18 Desember 2026.
+### v1.2.3 — Focus Navigation (19 Desember 2026)
 
-| Kategori | Lulus | Total | Status |
-|---|---:|---:|---|
-| Navigasi Virtual Desktop | 11 | 11 | PASS |
-| Pemindahan aplikasi dan Return to Origin | 4 | 4 | PASS |
-| Dual Monitor | 6 | 6 | PASS |
-| Desktop Management | 4 | 4 | PASS |
-| Indikator dan tampilan | 7 | 7 | PASS |
-| Stabilitas dan penggunaan harian | 8 | 8 | PASS |
-| **TOTAL** | **40** | **40** | **100% PASS** |
+Pengguna telah menjalankan paket v1.2.3 terbaru pada PC yang sama dan melaporkan: aman, lancar, tidak ada kedipan, seluruhnya berjalan dengan baik. Berdasarkan laporan itu, v1.2.3 ditetapkan sebagai versi stable untuk konfigurasi yang diuji.
 
-### Ringkasan checklist hasil uji
+| Aspek | Hasil |
+|---|---|
+| Perpindahan langsung | Dilaporkan lancar |
+| Kedipan taskbar yang sebelumnya mengganggu | Tidak ditemukan pada pengujian terbaru yang dilaporkan |
+| Penggunaan fitur yang diuji pengguna | Dilaporkan aman dan berjalan baik |
+| Validasi statis kode | Semua 39 definisi hotkey v1.2.2 dipertahankan; DLL x64 dan fungsi ekspor diperiksa |
+| Pengujian Windows dan dua monitor | Berdasarkan penggunaan pada PC pengguna; bukan eksekusi Windows otomatis di lingkungan pengembangan |
 
-- [x] Alt + 1 hingga Alt + 9 dan navigasi relatif berfungsi.
-- [x] Pemindahan jendela dengan/tanpa mengikuti berfungsi.
-- [x] Return to Origin dengan/tanpa mengikuti berhasil diuji.
-- [x] Perpindahan antar-monitor dua arah serta pindah dan maksimalkan berfungsi.
-- [x] Mode indikator Active, All dan Primary berfungsi.
-- [x] Pin/lepas pin, pembuatan desktop dan penghapusan desktop dengan konfirmasi berfungsi.
-- [x] Indikator manual, ikon berwarna, label panjang dan nomor aktif tampil benar.
-- [x] Animasi berjalan tanpa mengambil fokus dan nama pada INI diperbarui tanpa reload.
-- [x] Aktivitas berulang, SIMRS, NetBeans dan Antigravity tidak mengalami kendala yang dilaporkan selama pengujian.
-- [x] Back/Forward browser tetap berfungsi.
-- [x] Dua monitor bekerja dalam skenario yang diuji.
-- [x] Startup berjalan saat login dan hanya satu instance DesktopSwitcher berjalan.
+Catatan pengujian v1.2.3 merupakan konfirmasi penggunaan keseluruhan, bukan laporan checklist numerik baru. Status ini dibatasi pada lingkungan dan skenario yang telah dicoba. Lakukan pengujian lebih lanjut untuk OS Build lain, perangkat berbeda, dan sesi penggunaan panjang.
 
-Pengujian awal mencatat 38/40 skenario berhasil. Dua skenario Return to Origin kemudian diuji dan dikonfirmasi berhasil oleh pengguna. Status **Stable** ditetapkan untuk konfigurasi tersebut. Pengujian dengan jangka waktu lebih panjang, perangkat berbeda, atau OS Build lain tetap diperlukan sebelum menyatakan kompatibilitas menyeluruh.
+### Riwayat UAT v1.2.2 — 18 Desember 2026 (historis)
+
+| Kategori | Lulus | Total |
+|---|---:|---:|
+| Navigasi Virtual Desktop | 11 | 11 |
+| Pemindahan aplikasi dan Return to Origin | 4 | 4 |
+| Dual Monitor | 6 | 6 |
+| Desktop Management | 4 | 4 |
+| Indikator dan tampilan | 7 | 7 |
+| Stabilitas dan penggunaan harian | 8 | 8 |
+| **Total v1.2.2** | **40** | **40** |
+
+Pengujian awal v1.2.2 mencatat 38/40 skenario, lalu dua skenario Return to Origin dikonfirmasi. Kedipan saat perpindahan setelah berinteraksi dengan aplikasi ditemukan dalam penggunaan lanjutan; hal itulah yang memicu seri RC dan pengembangan Focus Navigation. Skor 40/40 tersebut tidak dipindahkan menjadi skor baru v1.2.3.
+
+### Checklist regresi yang disarankan untuk perangkat lain
+
+- [ ] Alt + 1–9, perpindahan dekat/jauh, tahan Alt tanpa menunggu dilepas.
+- [ ] Tidak terjadi kedipan massal setelah berinteraksi dengan aplikasi; notifikasi asli tetap normal.
+- [ ] Fokus jendela tujuan benar, desktop kosong dan jendela minimized ditangani dengan aman.
+- [ ] Pemindahan jendela dengan/tanpa mengikuti dan Return to Origin.
+- [ ] Pindah monitor dua arah; maksimalisasi; indikator Active, All, Primary.
+- [ ] Pin/unpin, buat/tutup desktop uji dengan konfirmasi.
+- [ ] Ikon berwarna, label panjang, indikator manual dan fade tanpa mengambil fokus.
+- [ ] Browser Back/Forward, startup login dan satu instance.
+- [ ] Navigasi manual bawaan Windows tetap berjalan.
+
+Uji awal dengan aplikasi nonkritis; jangan gunakan data pasien atau transaksi pelayanan aktif untuk uji pemindahan jendela.
 
 ## 16. Repository dan roadmap
 
 ### Pengelolaan repository
 
 - Nama proyek: `Arcka55-DesktopSwitcher`.
-- Pertahankan satu README utama di root repository sebagai panduan versi terbaru.
-- Simpan script, konfigurasi contoh, aset PNG, dokumentasi, dan pemberitahuan lisensi yang diperlukan.
-- Pertahankan arsip Stable Release lama untuk rollback.
-- Disarankan mencadangkan konfigurasi runtime yang sudah berfungsi sebagai `Arcka55_DesktopSwitcher_v1.2.2_Stable.zip`.
-- Jika menggunakan Git, gunakan commit yang jelas dan tag versi sesuai struktur rilis repository. Jangan menyertakan password, token, data pasien, atau konfigurasi rumah sakit yang bersifat sensitif.
-- Untuk repository publik, pertimbangkan menyimpan source script dan petunjuk dependensi resmi tanpa membundel binary pihak ketiga, kecuali persyaratan redistribusinya telah dipenuhi.
+- Gunakan README ini sebagai dokumentasi utama di root repository.
+- Rilis yang direkomendasikan: tag `v1.2.3`, judul **v1.2.3 — Focus Navigation Edition** (buat tag/release pada repository setelah siap; dokumen ini tidak menyatakan tag telah dipublikasikan).
+- Pertahankan v1.2.2 serta RC1–RC4 sebagai arsip/pengembangan historis. Jangan jalankan bersamaan.
+- Simpan script, contoh konfigurasi, ikon PNG, dokumentasi dan pemberitahuan lisensi yang diperlukan. Cadangkan folder runtime yang telah diuji, misalnya `Arcka55_DesktopSwitcher_v1.2.3_Stable.zip`.
+- Jangan menyertakan password, token, data pasien, konfigurasi sensitif rumah sakit, ataupun log yang memuat informasi sensitif.
+- Untuk repository publik, periksa ketentuan redistribusi dependensi sebelum membundel binary. Alternatif: sertakan source script, lisensi dan petunjuk sumber resmi.
 
-### Roadmap — rencana, belum diimplementasikan
+### Roadmap (belum diimplementasikan)
 
-| Versi rencana | Fokus | Rencana fitur |
+| Versi rencana | Fokus | Rencana |
 |---|---|---|
-| v1.3 | Stability & Configuration | Error logging, pemeriksaan kompatibilitas, konfigurasi shortcut dan pengaturan indikator melalui file. |
+| v1.3 | Stability & Configuration | Error logging, pemeriksaan kompatibilitas, shortcut/indikator melalui konfigurasi, last-opened desktop dan dukungan Numpad opsional. |
 | v1.4 | Smart Workspace | Penempatan aplikasi otomatis berdasarkan aturan, profil workspace dan posisi aplikasi per monitor. |
-| v2.0 | Workspace Manager | GUI konfigurasi nama/ikon/shortcut, import-export konfigurasi, serta validasi kompatibilitas lintas versi Windows. |
+| v2.0 | Workspace Manager | GUI konfigurasi nama/ikon/shortcut, import-export konfigurasi dan validasi lintas versi Windows. |
 
-Gunakan baseline v1.2.2 yang sudah lulus pengujian terlebih dahulu. Pengembangan lanjutan dilakukan pada salinan atau branch terpisah agar tidak mengganggu versi stabil.
+Prioritaskan kestabilan v1.2.3 pada lingkungan yang sudah diuji. Jangan mengubah mesin navigasi stable tanpa regresi pada salinan/cabang pengembangan.
 
 ## 17. Kredit dan lisensi
 
-**Arcka55 DesktopSwitcher** merupakan script khusus Arcka55 yang memanfaatkan komponen pihak ketiga:
+**Arcka55 DesktopSwitcher** adalah script khusus Arcka55 yang memanfaatkan proyek open-source:
 
-- **AutoHotkey v2** — [source code dan lisensi GPL-2.0](https://github.com/AutoHotkey/AutoHotkey).
-- **VirtualDesktopAccessor** — [source code dan lisensi MIT](https://github.com/Ciantic/VirtualDesktopAccessor).
-- **Google Noto Emoji** — sumber ikon pada paket Color Icon Patch awal: [Noto Emoji](https://github.com/googlefonts/noto-emoji). Pertahankan atribusi dan lisensi yang disertakan apabila menggunakan paket ikon tersebut.
-- **Arcka55 Custom Icon Set** — sembilan ilustrasi ikon custom yang didesain untuk workspace DesktopSwitcher; PNG transparan dengan ukuran 256 × 256.
+- **[pmb6tz/windows-desktop-switcher](https://github.com/pmb6tz/windows-desktop-switcher)** — referensi strategi pengelolaan fokus yang ditemukan oleh pengguna dan diadaptasi ke AutoHotkey v2. Lisensi MIT dipertahankan dalam `LICENSE_FocusNavigation.txt`. Kredit kepada Paul Bozzay, Elijas Dapšauskas, Sergio Dias, dan Jari Pennanen; serta [sdias/win-10-virtual-desktop-enhancer](https://github.com/sdias/win-10-virtual-desktop-enhancer) sebagai referensi yang diakui dalam proyek asal.
+- **[Ciantic/VirtualDesktopAccessor](https://github.com/Ciantic/VirtualDesktopAccessor)** — library akses virtual desktop, lisensi MIT.
+- **[AutoHotkey v2](https://github.com/AutoHotkey/AutoHotkey)** — interpreter, lisensi GPL-2.0.
+- **[Google Noto Emoji](https://github.com/googlefonts/noto-emoji)** — sumber ikon pada paket Color Icon Patch awal; pertahankan atribusi dan lisensinya jika digunakan.
+- **Arcka55 Custom Icon Set** — sembilan PNG transparan untuk workspace DesktopSwitcher.
 
-Lisensi masing-masing komponen tetap berlaku. Pertahankan pemberitahuan copyright, teks lisensi asli, dan persyaratan redistribusi binary. Lisensi script DesktopSwitcher sendiri mengikuti lisensi yang benar-benar ditetapkan oleh pemilik repository; lisensi dependensi tidak otomatis menjadi lisensi proyek ini.
+Pertahankan seluruh pemberitahuan copyright, teks lisensi asli, dan syarat redistribusi masing-masing komponen. Untuk distribusi executable AutoHotkey atau binary pihak ketiga, pastikan persyaratan lisensi (termasuk penyediaan source terkait sesuai ketentuan GPL) terpenuhi. Lisensi script Arcka55 sendiri mengikuti lisensi yang benar-benar ditetapkan pemilik repository; tetap hormati lisensi kode MIT yang diadaptasi.
 
 ---
 
-**Arcka55 | DesktopSwitcher v1.2.2 — Stable baseline / Color Icon Patch**
+**Arcka55 | DesktopSwitcher v1.2.3 — Stable / Focus Navigation Edition**
 
-Dokumentasi diperbarui berdasarkan konfigurasi dan pengujian pengguna pada **18 Desember 2026**.
+Dokumentasi diperbarui **19 Desember 2026**, berdasarkan konfigurasi dan pengujian pengguna. Stable berlaku pada lingkungan yang diuji.
